@@ -10,7 +10,9 @@ import numpy as np
 import torch
 from PIL import Image
 
-from config import CLASSES, OUT_DIR
+from config import CLASSES, OUT_DIR, ROOT
+
+WEIGHTS_DIR = ROOT / "weights"
 from dataset import build_transforms
 from models import build_model, gradcam_target_layer
 
@@ -18,8 +20,14 @@ from models import build_model, gradcam_target_layer
 def load(run):
     cfg = json.loads((OUT_DIR / run / "config.json").read_text())
     model = build_model(cfg["model"], len(CLASSES), pretrained=False)
-    model.load_state_dict(torch.load(OUT_DIR / run / "best.pt", map_location="cpu"))
-    return model.eval(), cfg
+    # trained here -> outputs/<run>/best.pt ; downloaded from the GitHub release -> weights/<run>.pt
+    for w in (OUT_DIR / run / "best.pt", WEIGHTS_DIR / f"{run}.pt"):
+        if w.exists():
+            state = torch.load(w, map_location="cpu")
+            model.load_state_dict({k: v.float() for k, v in state.items()})
+            return model.eval(), cfg
+    raise SystemExit(f"No weights for '{run}'. Train it (python main.py all) or download {run}.pt from the "
+                     f"repository's GitHub release into {WEIGHTS_DIR}/ (see README).")
 
 
 def main():

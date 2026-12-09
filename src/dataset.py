@@ -43,7 +43,8 @@ class OralDataset(Dataset):
 
 
 def load_splits(scheme="group"):
-    """Return train/val/test frames for the 'group' (leakage-free) or 'random' (naive) split."""
+    """Return train/val/test frames for the 'group' (leakage-free), 'random' (naive) or
+    'cv0'/'cv1'/'cv2' (group K-fold) split."""
     df = pd.read_csv(SPLIT_DIR / "splits.csv")
     col = f"split_{scheme}"
     train = df[df[col] == "train"]

@@ -106,5 +106,22 @@
       "val": 16
     }
   },
-  "random_split_eval_images_sharing_group_with_train": 1.0
+  "random_split_eval_images_sharing_group_with_train": 1.0,
+  "cv_folds": {
+    "split_cv0": {
+      "train": 6596,
+      "test": 2104,
+      "val": 1558
+    },
+    "split_cv1": {
+      "train": 6562,
+      "test": 2102,
+      "val": 1594
+    },
+    "split_cv2": {
+      "train": 6590,
+      "test": 2082,
+      "val": 1586
+    }
+  }
 }

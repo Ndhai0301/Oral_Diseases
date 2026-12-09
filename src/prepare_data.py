@@ -8,6 +8,8 @@
    Images whose near-identical copy carries a different class label are removed.
 5. Split by group into train/val/test (~70/15/15 of the images of every class), plus a naive
    random image-level split of the same proportions, used only for the leakage ablation.
+6. Group K-fold (default K=3): every eligible group is in the test fold exactly once, so the
+   model comparison does not hinge on one particular test set (columns split_cv0..cv{K-1}).
 """
 import argparse
 import hashlib
@@ -166,6 +168,36 @@ def group_split(df, val_frac=0.15, test_frac=0.15, max_eval_group=60, seed=SEED)
     return split.to_numpy()
 
 
+def group_kfold(df, k=3, val_frac=0.15, max_eval_group=60, seed=SEED):
+    """Group K-fold cross-validation splits, stratified by class.
+
+    Per class, the eligible groups (<= max_eval_group images) are dealt to K folds, largest
+    first into the currently smallest fold, so folds hold a similar number of images. For fold f:
+    test = fold f, val = other eligible groups filled up to val_frac of the class, train = rest
+    (including the large groups, which are never evaluated, as in group_split)."""
+    rng = np.random.default_rng(seed + 1)
+    out = {f: pd.Series("train", index=df.index, dtype=object) for f in range(k)}
+    for label, d in df.groupby("label"):
+        sizes = d.groupby("group").size()
+        eligible = sizes[sizes <= max_eval_group]
+        order = eligible.index.to_numpy().copy()
+        rng.shuffle(order)
+        order = sorted(order, key=lambda g: -eligible[g])       # stable: random among equal sizes
+        fold_of, load = {}, np.zeros(k)
+        for g in order:
+            f = int(load.argmin()); fold_of[g] = f; load[f] += eligible[g]
+        for f in range(k):
+            out[f][d.index[d.group.map(fold_of).eq(f)]] = "test"
+            others = [g for g in order if fold_of[g] != f]
+            rng.shuffle(others)
+            filled = 0
+            for g in others:
+                if filled >= val_frac * len(d):
+                    break
+                out[f][d.index[d.group == g]] = "val"; filled += eligible[g]
+    return {f"split_cv{f}": s.to_numpy() for f, s in out.items()}
+
+
 def random_split(df, val_frac=0.15, test_frac=0.15):
     idx = np.arange(len(df))
     rest, test = train_test_split(idx, test_size=test_frac, stratify=df.label_idx, random_state=SEED)
@@ -181,6 +213,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--near_dup", type=float, default=0.98, help="cosine similarity of near-identical images")
     ap.add_argument("--max_eval_group", type=int, default=60)
+    ap.add_argument("--folds", type=int, default=3, help="group K-fold cross-validation folds")
     args = ap.parse_args()
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     SPLIT_DIR.mkdir(parents=True, exist_ok=True)
@@ -203,8 +236,13 @@ def main():
     df["label_idx"] = df.label.map({c: i for i, c in enumerate(CLASSES)})
     df["split_group"] = group_split(df, max_eval_group=args.max_eval_group)
     df["split_random"] = random_split(df)
+    for col, v in group_kfold(df, k=args.folds, max_eval_group=args.max_eval_group).items():
+        df[col] = v
 
-    assert (df.groupby("group").split_group.nunique() == 1).all(), "a group crosses the split"
+    for col in ["split_group"] + [c for c in df if c.startswith("split_cv")]:
+        assert (df.groupby("group")[col].nunique() == 1).all(), f"a group crosses {col}"
+    test_count = sum((df[c] == "test").astype(int) for c in df if c.startswith("split_cv"))
+    assert test_count.max() == 1, "an image is in more than one test fold"
     ev = df.split_random != "train"
     leak = df[ev].group.isin(df[~ev].group).mean()
 
@@ -221,6 +259,7 @@ def main():
         "group_split_groups": df.groupby(["label", "split_group"]).group.nunique().unstack(1).fillna(0)
                                 .astype(int).to_dict("index"),
         "random_split_eval_images_sharing_group_with_train": float(leak),
+        "cv_folds": {c: df[c].value_counts().to_dict() for c in df if c.startswith("split_cv")},
     }
     df.to_csv(SPLIT_DIR / "splits.csv", index=False)
     (SPLIT_DIR / "summary.json").write_text(json.dumps(summary, indent=2))

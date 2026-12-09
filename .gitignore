@@ -1,5 +1,4 @@
-data/raw/
-data/cache/
+
 *.zip
 outputs/*/best.pt
 __pycache__/
@@ -7,3 +6,4 @@ __pycache__/
 reports/build/node_modules/
 reports/build/package-lock.json
 outputs/*.log
+weights/

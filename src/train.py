@@ -3,6 +3,7 @@
 Example:
     python src/train.py --model efficientnet_b0 --epochs 15
     python src/train.py --model efficientnet_b0 --split random --name effb0_random_split
+    python src/train.py --model convnext_tiny --lr 5e-4 --split cv1 --name convnext_tiny_cv1
 """
 import argparse
 import json
@@ -116,7 +117,8 @@ def get_parser():
     p.add_argument("--model", default="efficientnet_b0",
                    choices=["simple_cnn", "resnet50", "efficientnet_b0", "convnext_tiny", "vit_small"])
     p.add_argument("--name", default=None)
-    p.add_argument("--split", default="group", choices=["group", "random"])
+    p.add_argument("--split", default="group", choices=["group", "random", "cv0", "cv1", "cv2"],
+                   help="group = main leakage-free split, random = naive split (ablation), cvK = group K-fold")
     p.add_argument("--epochs", type=int, default=15)
     p.add_argument("--batch_size", type=int, default=32)
     p.add_argument("--img_size", type=int, default=224)
