@@ -1,0 +1,7 @@
+label,train,val,test
+Calculus,302,72,71
+Caries,1739,394,440
+Gingivitis,822,225,189
+Hypodontia,837,189,189
+Mouth_Ulcer,1930,426,428
+Tooth_Discoloration,1402,302,301

@@ -1,0 +1,9 @@
+data/raw/
+data/cache/
+*.zip
+outputs/*/best.pt
+__pycache__/
+.ipynb_checkpoints/
+reports/build/node_modules/
+reports/build/package-lock.json
+outputs/*.log

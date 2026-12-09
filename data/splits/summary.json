@@ -1,0 +1,110 @@
+{
+  "files_in_archive_folders": 12320,
+  "after_exact_duplicate_removal": 10264,
+  "after_label_conflict_removal": 10258,
+  "n_groups": 471,
+  "grouping": {
+    "size_buckets": 512,
+    "augmented_without_size_match": 75,
+    "within_class_near_dup_pairs": 3482,
+    "cross_class_near_dup_pairs": 8,
+    "cross_class_conflict_images": 6
+  },
+  "per_class": {
+    "Calculus": {
+      "images": 445,
+      "groups": 34,
+      "originals": 0
+    },
+    "Caries": {
+      "images": 2573,
+      "groups": 98,
+      "originals": 191
+    },
+    "Gingivitis": {
+      "images": 1236,
+      "groups": 60,
+      "originals": 0
+    },
+    "Hypodontia": {
+      "images": 1215,
+      "groups": 111,
+      "originals": 0
+    },
+    "Mouth_Ulcer": {
+      "images": 2784,
+      "groups": 97,
+      "originals": 243
+    },
+    "Tooth_Discoloration": {
+      "images": 2005,
+      "groups": 71,
+      "originals": 171
+    }
+  },
+  "group_split": {
+    "Calculus": {
+      "test": 71,
+      "train": 302,
+      "val": 72
+    },
+    "Caries": {
+      "test": 440,
+      "train": 1739,
+      "val": 394
+    },
+    "Gingivitis": {
+      "test": 189,
+      "train": 822,
+      "val": 225
+    },
+    "Hypodontia": {
+      "test": 189,
+      "train": 837,
+      "val": 189
+    },
+    "Mouth_Ulcer": {
+      "test": 428,
+      "train": 1930,
+      "val": 426
+    },
+    "Tooth_Discoloration": {
+      "test": 301,
+      "train": 1402,
+      "val": 302
+    }
+  },
+  "group_split_groups": {
+    "Calculus": {
+      "test": 7,
+      "train": 19,
+      "val": 8
+    },
+    "Caries": {
+      "test": 25,
+      "train": 46,
+      "val": 27
+    },
+    "Gingivitis": {
+      "test": 18,
+      "train": 25,
+      "val": 17
+    },
+    "Hypodontia": {
+      "test": 20,
+      "train": 72,
+      "val": 19
+    },
+    "Mouth_Ulcer": {
+      "test": 24,
+      "train": 45,
+      "val": 28
+    },
+    "Tooth_Discoloration": {
+      "test": 20,
+      "train": 35,
+      "val": 16
+    }
+  },
+  "random_split_eval_images_sharing_group_with_train": 1.0
+}

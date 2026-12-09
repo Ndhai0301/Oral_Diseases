@@ -1,0 +1,17 @@
+{
+  "model": "resnet50",
+  "name": "resnet50_group",
+  "split": "group",
+  "epochs": 15,
+  "batch_size": 32,
+  "img_size": 224,
+  "lr": 0.001,
+  "backbone_lr_mult": 0.1,
+  "weight_decay": 0.05,
+  "label_smoothing": 0.1,
+  "patience": 5,
+  "scratch": false,
+  "no_augment": false,
+  "workers": 6,
+  "seed": 42
+}

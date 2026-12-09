@@ -1,0 +1,18 @@
+{
+  "team": "Team [X]",
+  "course": "Deep Learning",
+  "instructor": "Instructor: [name]",
+  "date": "December 2026",
+  "repo": "https://github.com/[username]/oral-disease-classification",
+  "members": [
+    {"name": "[Member 1] (Team leader)", "id": "[ID]", "role": "Leader, data pipeline",
+     "tasks": "Project planning and coordination; dataset audit (duplicates, augmentation, label conflicts); near-duplicate grouping and leakage-free split (prepare_data.py); GitHub repository; final submission", "share": "25%"},
+    {"name": "[Member 2]", "id": "[ID]", "role": "Models & training",
+     "tasks": "Training loop (train.py: AMP, AdamW, cosine schedule, early stopping); SimpleCNN baseline; ResNet-50 and EfficientNet-B0 experiments", "share": "25%"},
+    {"name": "[Member 3]", "id": "[ID]", "role": "Experiments & evaluation",
+     "tasks": "ConvNeXt-Tiny and ViT-Small experiments; ablations (random vs. group split, pre-training, augmentation, seed study); evaluation metrics and figures (evaluate.py)", "share": "25%"},
+    {"name": "[Member 4]", "id": "[ID]", "role": "Explainability, demo & slides",
+     "tasks": "EDA figures (eda.py); Grad-CAM and error analysis; Gradio demo (app.py); presentation slides; report editing", "share": "25%"}
+  ],
+  "note": "All members took part in writing the report and reviewed each other's code through pull requests. The commit history of the GitHub repository documents individual contributions. [Edit this table to match the real distribution of work.]"
+}

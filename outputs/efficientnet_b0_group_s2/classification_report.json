@@ -1,0 +1,51 @@
+{
+  "Calculus": {
+    "precision": 0.27205882352941174,
+    "recall": 0.5211267605633803,
+    "f1-score": 0.357487922705314,
+    "support": 71.0
+  },
+  "Caries": {
+    "precision": 0.8118279569892473,
+    "recall": 0.6863636363636364,
+    "f1-score": 0.7438423645320197,
+    "support": 440.0
+  },
+  "Gingivitis": {
+    "precision": 0.7391304347826086,
+    "recall": 0.6296296296296297,
+    "f1-score": 0.68,
+    "support": 189.0
+  },
+  "Hypodontia": {
+    "precision": 0.8647058823529412,
+    "recall": 0.7777777777777778,
+    "f1-score": 0.8189415041782729,
+    "support": 189.0
+  },
+  "Mouth_Ulcer": {
+    "precision": 0.9537037037037037,
+    "recall": 0.9626168224299065,
+    "f1-score": 0.958139534883721,
+    "support": 428.0
+  },
+  "Tooth_Discoloration": {
+    "precision": 0.6858789625360231,
+    "recall": 0.7906976744186046,
+    "f1-score": 0.7345679012345679,
+    "support": 301.0
+  },
+  "accuracy": 0.7756489493201484,
+  "macro avg": {
+    "precision": 0.721217627315656,
+    "recall": 0.7280353835304892,
+    "f1-score": 0.7154965379223159,
+    "support": 1618.0
+  },
+  "weighted avg": {
+    "precision": 0.7999260163121164,
+    "recall": 0.7756489493201484,
+    "f1-score": 0.78316494832985,
+    "support": 1618.0
+  }
+}
