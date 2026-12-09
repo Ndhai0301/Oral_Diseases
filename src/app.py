@@ -18,7 +18,12 @@ from models import build_model, gradcam_target_layer
 
 
 def load(run):
-    cfg = json.loads((OUT_DIR / run / "config.json").read_text())
+    # config: outputs/<run>/config.json after training here, weights/<run>.json next to downloaded weights
+    cfgs = [p for p in (OUT_DIR / run / "config.json", WEIGHTS_DIR / f"{run}.json") if p.exists()]
+    if not cfgs:
+        raise SystemExit(f"Unknown run '{run}'. Train it (python main.py all) or download {run}.pt and {run}.json "
+                         f"from the repository's GitHub release into {WEIGHTS_DIR}/ (see README).")
+    cfg = json.loads(cfgs[0].read_text())
     model = build_model(cfg["model"], len(CLASSES), pretrained=False)
     # trained here -> outputs/<run>/best.pt ; downloaded from the GitHub release -> weights/<run>.pt
     for w in (OUT_DIR / run / "best.pt", WEIGHTS_DIR / f"{run}.pt"):
@@ -26,20 +31,26 @@ def load(run):
             state = torch.load(w, map_location="cpu")
             model.load_state_dict({k: v.float() for k, v in state.items()})
             return model.eval(), cfg
-    raise SystemExit(f"No weights for '{run}'. Train it (python main.py all) or download {run}.pt from the "
+    raise SystemExit(f"No weights for '{run}'. Train it (python main.py all) or download {run}.pt and {run}.json from the "
                      f"repository's GitHub release into {WEIGHTS_DIR}/ (see README).")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run", default=None, help="run folder in outputs/ (default: best on the test set)")
+    ap.add_argument("--run", default=None, help="run name (default: best on the test set, else the first file in weights/)")
     ap.add_argument("--share", action="store_true")
     args = ap.parse_args()
     run = args.run
-    if run is None:
+    if run is None and (OUT_DIR / "results_table.csv").exists():
         import pandas as pd
         t = pd.read_csv(OUT_DIR / "results_table.csv")
-        run = t[t.split == "group"].sort_values("test_macro_f1").name.iloc[-1]
+        t = t[(t.split == "group") & t.name.map(lambda n: (OUT_DIR / n / "best.pt").exists() or (WEIGHTS_DIR / f"{n}.pt").exists())]
+        run = t.sort_values("test_macro_f1").name.iloc[-1] if len(t) else None
+    if run is None:
+        found = sorted(WEIGHTS_DIR.glob("*.json"))
+        if not found:
+            raise SystemExit("No trained model found: run python main.py all, or download weights (see README).")
+        run = found[0].stem
     model, cfg = load(run)
     tf = build_transforms(cfg["img_size"], train=False)
 

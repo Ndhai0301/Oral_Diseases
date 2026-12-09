@@ -34,7 +34,7 @@ Leakage-free test set: 1,618 images from 114 independent groups. Single run with
   (3-seed study: macro-F1 0.697 ± 0.016 with it vs. 0.707 ± 0.012 without it).
 * The hardest pair is Calculus ↔ Gingivitis, two conditions that usually co-occur.
 
-Figures are in `reports/figures/`, the full table is in `outputs/results_table.md`, and the discussion is in
+Figures are in `reports/figures/`; the full tables and the discussion are in
 `reports/Oral_Disease_Classification_Report.docx`.
 
 
@@ -54,8 +54,8 @@ src/export_weights.py       export trained weights as small fp16 files (for a Gi
 src/app.py                  Gradio demo
 notebooks/oral_diseases_end_to_end.ipynb   the whole pipeline with outputs
 data/splits/splits.csv      the exact splits used (path, label, group, split_group, split_random, split_cv0..2)
-outputs/<run>/              config, history, metrics, test predictions (weights are git-ignored)
-reports/                    report (.docx), slides (.pptx), figures; reports/build/ = generators
+outputs/<run>/              created by training: config, history, metrics, test predictions, weights (not in git)
+reports/                    report (.docx), slides (.pptx), figures
 requirements.txt            dependencies (version ranges); requirements-lock.txt = exact tested versions
 ```
 
@@ -115,13 +115,14 @@ The folder names must stay exactly as in the archive (including the trailing spa
 
 **A. Only look at the results (no data, no GPU).** Everything is already in the repository:
 `reports/Oral_Disease_Classification_Report.docx`, `reports/Oral_Disease_Classification_Slides.pptx`,
-`notebooks/oral_diseases_end_to_end.ipynb` (with outputs), `outputs/results_table.md` and `reports/figures/`.
+`notebooks/oral_diseases_end_to_end.ipynb` (with outputs) and `reports/figures/`. The `outputs/` folder is not
+in the repository: every run is recreated by step C.
 
-**B. Run the demo without training (no data needed).** Download `vit_small_group.pt` (and optionally
-`convnext_tiny_group.pt`) from the repository's **Releases** page into `weights/`, then:
+**B. Run the demo without training (no data needed).** Download `vit_small_group.pt` and `vit_small_group.json`
+(optionally also the two `convnext_tiny_group` files) from the repository's **Releases** page into `weights/`, then:
 
 ```bash
-mkdir -p weights        # put vit_small_group.pt here
+mkdir -p weights        # put vit_small_group.pt and vit_small_group.json here
 python main.py demo --run vit_small_group      # open http://127.0.0.1:7860, upload an intra-oral photo
 ```
 
@@ -153,7 +154,8 @@ python main.py demo        # Gradio demo with the best model
 pip install jupyter && jupyter nbconvert --to notebook --execute --inplace notebooks/oral_diseases_end_to_end.ipynb
 ```
 
-Runs that already exist in `outputs/` are not retrained, so the notebook finishes in a few minutes.
+The notebook in the repository already shows all outputs. Re-running it on a fresh clone trains every model
+(step C, several hours); runs that already exist in `outputs/` are skipped.
 
 ### 4. Train a single model
 
@@ -174,25 +176,18 @@ python main.py train --model convnext_tiny --lr 5e-4 --name my_convnext
 Each run writes `outputs/<name>/`: `config.json`, `history.json`, `results.json`, `test_preds.npz`
 and `best.pt` (weights, not committed). Then run `python main.py evaluate` to add it to the results table.
 
-### 5. Rebuild the report and slides
+### 5. Report and slides
 
-Edit names, student IDs and the contribution split in `reports/build/team.json`, then:
-
-```bash
-cd reports/build
-npm install docx pptxgenjs
-python export_data.py && node build_report.js && NODE_PATH=$PWD/node_modules node build_slides.js
-```
-
-The numbers in both documents are read from `outputs/` and `data/splits/`, so they always match the code.
+The final report and slides are `reports/Oral_Disease_Classification_Report.docx` and
+`reports/Oral_Disease_Classification_Slides.pptx`; all figures they use are in `reports/figures/`.
 
 ### 6. Publish model weights (maintainers)
 
 ```bash
-python src/export_weights.py vit_small_group convnext_tiny_group   # -> weights/*.pt (fp16, 43-56 MB)
+python src/export_weights.py vit_small_group convnext_tiny_group   # -> weights/<run>.pt (fp16, 43-56 MB) + <run>.json
 ```
 
-Upload the files in `weights/` as assets of a GitHub release (Releases → *Draft a new release*).
+Upload the files in `weights/` (`.pt` and `.json`) as assets of a GitHub release (Releases → *Draft a new release*).
 
 ### Troubleshooting
 
@@ -201,7 +196,7 @@ Upload the files in `weights/` as assets of a GitHub release (Releases → *Draf
 | `missing folder: data/raw/...` | the archive is not unzipped into `data/raw/`, or a folder was renamed |
 | `CUDA out of memory` | `--batch_size 16` (or 8 with `--img_size 320`) |
 | Data-loader errors / hangs on Windows or in notebooks | `--workers 0` |
-| `No weights for '<run>'` in the demo | train the run, or download `<run>.pt` into `weights/` (step 3B) |
+| `No weights for '<run>'` / `Unknown run` in the demo | train the run, or download `<run>.pt` and `<run>.json` into `weights/` (step 3B) |
 | Slow first run / Hugging Face rate-limit warning | pretrained weights are being downloaded; the warning is harmless |
 | `torch.cuda.is_available()` is `False` | install the PyTorch build matching your CUDA driver (step 1) |
 
@@ -222,14 +217,11 @@ Upload the files in `weights/` as assets of a GitHub release (Releases → *Draf
 
 ## Team contributions
 
-| Member | Contributions |
-|---|---|
-| [Member 1] (Team leader) | Project planning and coordination; dataset audit (duplicates, augmentation, label conflicts); near-duplicate grouping and leakage-free split (prepare_data.py); GitHub repository; final submission |
-| [Member 2] | Training loop (train.py: AMP, AdamW, cosine schedule, early stopping); SimpleCNN baseline; ResNet-50 and EfficientNet-B0 experiments |
-| [Member 3] | ConvNeXt-Tiny and ViT-Small experiments; ablations (random vs. group split, pre-training, augmentation, seed study); evaluation metrics and figures (evaluate.py) |
-| [Member 4] | EDA figures (eda.py); Grad-CAM and error analysis; Gradio demo (app.py); presentation slides; report editing |
+| Member | Student ID | Role | Contributions |
+|---|---|---|---|
+| Nguyễn Đức Hải | ITDSIU23006 | Leader | Project planning and coordination; dataset audit (duplicates, augmentation, label conflicts); near-duplicate grouping and leakage-free split (prepare_data.py); training loop (train.py) and model experiments; ablations, seed study, bootstrap confidence intervals and cross-validation; GitHub repository; final submission |
+| Ngô Thị Ánh Dương | ITDSIU23005 | Member | EDA figures (eda.py); evaluation figures (evaluate.py); Grad-CAM and error analysis; Gradio demo (app.py); presentation slides; report writing and editing |
 
-(Names and the split of work are edited in `reports/build/team.json`; see "Rebuild the report and slides" above.)
 
 ## Disclaimer
 
