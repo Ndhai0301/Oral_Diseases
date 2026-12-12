@@ -1,0 +1,14 @@
+{
+  "name": "resnet50_group",
+  "model": "resnet50",
+  "split": "group",
+  "pretrained": true,
+  "augment": true,
+  "img_size": 224,
+  "params_m": 23.520326,
+  "epochs_run": 15,
+  "best_val_macro_f1": 0.7822795011653282,
+  "test_acc": 0.7781211372064277,
+  "test_macro_f1": 0.7196350344415552,
+  "ms_per_image": 1.7373354090158961
+}

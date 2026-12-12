@@ -1,0 +1,14 @@
+{
+  "name": "convnext_tiny_group_r320",
+  "model": "convnext_tiny",
+  "split": "group",
+  "pretrained": true,
+  "augment": true,
+  "img_size": 320,
+  "params_m": 27.824742,
+  "epochs_run": 8,
+  "best_val_macro_f1": 0.8517353810822422,
+  "test_acc": 0.8331273176761433,
+  "test_macro_f1": 0.7686490050628381,
+  "ms_per_image": 145.29374031849636
+}

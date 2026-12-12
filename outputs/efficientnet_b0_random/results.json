@@ -1,0 +1,14 @@
+{
+  "name": "efficientnet_b0_random",
+  "model": "efficientnet_b0",
+  "split": "random",
+  "pretrained": true,
+  "augment": true,
+  "img_size": 224,
+  "params_m": 4.015234,
+  "epochs_run": 15,
+  "best_val_macro_f1": 0.9733281451420176,
+  "test_acc": 0.9792072774528915,
+  "test_macro_f1": 0.9661297386012935,
+  "ms_per_image": 1.4300299899155169
+}

@@ -1,0 +1,14 @@
+{
+  "name": "efficientnet_b0_group_s2",
+  "model": "efficientnet_b0",
+  "split": "group",
+  "pretrained": true,
+  "augment": true,
+  "img_size": 224,
+  "params_m": 4.015234,
+  "epochs_run": 15,
+  "best_val_macro_f1": 0.7873840419823176,
+  "test_acc": 0.7756489493201484,
+  "test_macro_f1": 0.7154965379223159,
+  "ms_per_image": 1.5823419662871674
+}

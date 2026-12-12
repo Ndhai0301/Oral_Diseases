@@ -1,0 +1,18 @@
+# Local environment and downloaded data
+.venv/
+data/raw/
+data/cache/
+*.zip
+
+# Python and notebook caches
+__pycache__/
+.ipynb_checkpoints/
+
+# Training artifacts
+outputs/*/best.pt
+outputs/*.log
+weights/
+
+# Generated report dependencies
+reports/build/node_modules/
+reports/build/package-lock.json

@@ -1,0 +1,18 @@
+# Environment that produced every number in the report (Python 3.14.4, CUDA 13.0, RTX 4050 Laptop 6 GB, WSL2).
+# Code is syntax-compatible with Python >= 3.10; with older libraries the scores may differ slightly.
+torch==2.14.1
+torchvision==0.29.1
+timm==1.0.32
+numpy==2.5.4
+pandas==3.1.0
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
+pillow==13.0.0
+tqdm==4.70.1
+tabulate==0.10.0
+grad-cam==1.5.7
+gradio==6.33.0
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0

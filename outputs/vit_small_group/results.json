@@ -1,0 +1,14 @@
+{
+  "name": "vit_small_group",
+  "model": "vit_small",
+  "split": "group",
+  "pretrained": true,
+  "augment": true,
+  "img_size": 224,
+  "params_m": 21.667974,
+  "epochs_run": 15,
+  "best_val_macro_f1": 0.8461267456417056,
+  "test_acc": 0.8250927070457355,
+  "test_macro_f1": 0.7586449572181982,
+  "ms_per_image": 1.26252775581275
+}
