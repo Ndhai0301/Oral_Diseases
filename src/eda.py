@@ -15,8 +15,8 @@ def _finish_figure(fig, inline):
         from IPython.display import Image as NotebookImage, display
 
         output = BytesIO()
-        fig.savefig(output, format="png", dpi=150, bbox_inches="tight")
-        display(NotebookImage(data=output.getvalue()), clear=False)
+        fig.savefig(output, format="png", bbox_inches="tight")
+        display(NotebookImage(data=output.getvalue()))
     plt.close(fig)
 
 

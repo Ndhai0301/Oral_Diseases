@@ -5,7 +5,7 @@ import torchvision.transforms as T
 from PIL import Image
 from torch.utils.data import DataLoader, Dataset
 
-from config import RAW_DIR, SPLIT_DIR
+from config import SPLIT_DIR, resolve_raw_path
 
 IMAGENET_MEAN, IMAGENET_STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
 
@@ -38,7 +38,7 @@ class OralDataset(Dataset):
         return len(self.paths)
 
     def __getitem__(self, i):
-        img = Image.open(RAW_DIR / self.paths[i]).convert("RGB")
+        img = Image.open(resolve_raw_path(self.paths[i])).convert("RGB")
         return self.transform(img), self.labels[i]
 
 

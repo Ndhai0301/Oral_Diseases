@@ -23,12 +23,8 @@ SHORT = ["Calculus", "Caries", "Gingivitis", "Hypodontia", "Ulcer", "Discolor."]
 
 def _finish_figure(fig, inline):
     if inline:
-        from io import BytesIO
-        from IPython.display import Image as NotebookImage, display
-
-        output = BytesIO()
-        fig.savefig(output, format="png", dpi=150, bbox_inches="tight")
-        display(NotebookImage(data=output.getvalue()), clear=False)
+        from IPython.display import display
+        display(fig)
     plt.close(fig)
 
 
