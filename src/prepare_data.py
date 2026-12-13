@@ -22,14 +22,14 @@ from PIL import Image
 from sklearn.model_selection import train_test_split
 from tqdm import tqdm
 
-from config import CACHE_DIR, CLASSES, IMG_EXTS, RAW_DIR, SEED, SOURCES, SPLIT_DIR, resolve_raw_path
+from config import CACHE_DIR, CLASSES, IMG_EXTS, RAW_DIR, SEED, SOURCES, SPLIT_DIR
 
 
 # --------------------------------------------------------------------------- 1. index
 def build_index() -> pd.DataFrame:
     rows = []
     for label, rel, source in SOURCES:
-        folder = resolve_raw_path(rel)
+        folder = RAW_DIR / rel
         assert folder.is_dir(), f"missing folder: {folder}"
         for p in sorted(folder.iterdir()):
             if p.suffix.lower() not in IMG_EXTS:
@@ -72,7 +72,7 @@ def embed(df: pd.DataFrame, batch_size: int = 64) -> np.ndarray:
 
     feats = []
     for i in tqdm(range(0, len(df), batch_size), desc="embedding"):
-        batch = torch.stack([tf(Image.open(resolve_raw_path(p)).convert("RGB"))
+        batch = torch.stack([tf(Image.open(RAW_DIR / p).convert("RGB"))
                              for p in df.path.iloc[i:i + batch_size]]).to(device)
         with torch.autocast(device, dtype=torch.float16, enabled=device == "cuda"):
             f = sum(model(x).float() for x in (batch, batch.flip(3), batch.flip(2), batch.flip(2, 3)))
@@ -226,8 +226,7 @@ def main():
         emb = embed(df)
         df.to_csv(index_csv, index=False)
         np.save(emb_npy, emb)
-    n_files = sum(1 for _, rel, _ in SOURCES for p in resolve_raw_path(rel).iterdir()
-                  if p.suffix.lower() in IMG_EXTS)
+    n_files = sum(1 for _, rel, _ in SOURCES for p in (RAW_DIR / rel).iterdir() if p.suffix.lower() in IMG_EXTS)
     n_unique = len(df)
 
     gid, conflicts, info = assign_groups(df, emb, args.near_dup)

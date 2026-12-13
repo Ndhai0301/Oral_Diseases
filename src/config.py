@@ -6,15 +6,7 @@ RAW_DIR = ROOT / "data" / "raw"
 SPLIT_DIR = ROOT / "data" / "splits"
 CACHE_DIR = ROOT / "data" / "cache"
 OUT_DIR = ROOT / "outputs"
-
-
-def resolve_raw_path(relative_path):
-    path = RAW_DIR / relative_path
-    if path.exists():
-        return path
-    normalized = RAW_DIR.joinpath(*(part.rstrip() for part in Path(relative_path).parts))
-    return normalized if normalized.exists() else path
-
+FIG_DIR = ROOT / "reports" / "figures"
 
 CLASSES = ["Calculus", "Caries", "Gingivitis", "Hypodontia", "Mouth_Ulcer", "Tooth_Discoloration"]
 CLASS_TO_IDX = {c: i for i, c in enumerate(CLASSES)}
