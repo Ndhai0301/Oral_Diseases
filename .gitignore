@@ -1,13 +1,9 @@
+
 *.zip
-.venv/
+outputs/*/best.pt
 __pycache__/
 .ipynb_checkpoints/
-
-/data/raw/
-/data/cache/
-
-outputs/*/best.pt
-outputs/*.log
-weights/
 reports/build/node_modules/
 reports/build/package-lock.json
+outputs/*.log
+weights/
